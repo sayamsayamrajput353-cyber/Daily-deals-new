@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Deals | Best Deals & Offers</title>
+
+  <style>
+    :root{
+      --bg:#070A12;
+      --card:#0D1222;
+      --card2:#0B1020;
+
+      --blue:#3B82F6;
+      --blue2:#60A5FA;
+      --yellow:#FFD000;
+      --red:#FF3B3B;
+
+      --text:#F3F7FF;
+      --muted:#B9C6E4;
+
+      --green:#25D366;
+      --border:rgba(255,255,255,0.09);
+
+      --shadow: 0 18px 40px rgba(0,0,0,0.35);
+      --radius:20px;
+
+      --glass: rgba(255,255,255,0.03);
+      --glass2: rgba(255,255,255,0.02);
+    }
+
+    /* Light mode */
+    body.light{
+      --bg:#F5F8FF;
+      --card:#FFFFFF;
+      --card2:#F1F5FF;
+
+      --text:#0B1220;
+      --muted:#415372;
+
+      --border:rgba(10,20,40,0.12);
+      --glass: rgba(10,20,40,0.04);
+      --glass2: rgba(10,20,40,0.03);
+
+      --shadow: 0 18px 40px rgba(10,20,40,0.10);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% 15%, rgba(59,130,246,0.18), transparent 60%),
+        radial-gradient(900px 500px at 85% 25%, rgba(255,208,0,0.14), transparent 60%),
+        radial-gradient(700px 420px at 50% 95%, rgba(255,59,59,0.10), transparent 60%),
+        var(--bg);
+      color:var(--text);
+    }
+
+    a{color:inherit; text-decoration:none}
+    .container{width:min(1200px, 92%); margin:auto}
+
+    /* NAVBAR */
+    .nav{
+      position:sticky; top:0;
+      background: rgba(7,10,18,0.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      z-index:50;
+    }
+    body.light .nav{
+      background: rgba(245,248,255,0.72);
+    }
+
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:900;
+      letter-spacing:0.3px;
+    }
+    .brand img{
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      object-fit:cover;
+      border:1px solid rgba(255,255,255,0.10);
+      box-shadow: var(--shadow);
+      background:#fff;
+    }
+    body.light .brand img{border:1px solid rgba(10,20,40,0.12)}
+    .brand span{font-size:18px}
+    .brand .y{color:var(--yellow)}
+
+    .menu{
+      display:flex; gap:18px; align-items:center;
+      color:var(--muted);
+      font-weight:700;
+      font-size:14px;
+    }
+    .menu a:hover{color:var(--text)}
+
+    .nav-cta{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    /* BUTTONS */
+    .btn{
+      padding:11px 14px;
+      border-radius:16px;
+      border:1px solid var(--border);
+      background: var(--glass);
+      color:var(--text);
+      font-weight:800;
+      cursor:pointer;
+      transition: 0.2s;
+      display:inline-flex; gap:8px; align-items:center;
+      justify-content:center;
+      white-space:nowrap;
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .btn:active{transform: translateY(0px)}
+
+    .btn-blue{
+      background: linear-gradient(135deg, var(--blue), var(--blue2));
+      color:#031028;
+      border:none;
+    }
+    .btn-yellow{
+      background: linear-gradient(135deg, var(--yellow), #ffb700);
+      color:#000;
+      border:none;
+    }
+    .btn-whatsapp{
+      background: rgba(37,211,102,0.10);
+      border: 1px solid rgba(37,211,102,0.35);
+      color:#E7FFEF;
+    }
+    body.light .btn-whatsapp{color:#0B1220}
+    .btn-instagram{
+      background: rgba(255,59,59,0.08);
+      border: 1px solid rgba(255,59,59,0.35);
+      color:#FFECEC;
+    }
+    body.light .btn-instagram{color:#0B1220}
+
+    .btn-icon{
+      width:44px;
+      height:44px;
+      padding:0;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      font-size:18px;
+    }
+
+    .dot{
+      width:10px; height:10px; border-radius:50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(37,211,102,0.12);
+    }
+
+    /* HERO */
+    .hero{padding: 22px 0 16px;}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap:18px;
+      align-items:stretch;
+    }
+
+    .hero-left{
+      border-radius: var(--radius);
+      overflow:hidden;
+      border:1px solid var(--border);
+      box-shadow: var(--shadow);
+      background: var(--glass2);
+    }
+    .banner{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      display:block;
+      border-bottom:1px solid rgba(255,255,255,0.07);
+    }
+    body.light .banner{border-bottom:1px solid rgba(10,20,40,0.10)}
+    .hero-content{
+      padding:18px 18px 20px;
+      background: linear-gradient(180deg, rgba(59,130,246,0.10), rgba(0,0,0,0));
+    }
+    body.light .hero-content{
+      background: linear-gradient(180deg, rgba(59,130,246,0.08), rgba(255,255,255,0));
+    }
+
+    .badge{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding: 9px 12px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: var(--glass);
+      color: var(--muted);
+      font-weight:800;
+      font-size:13px;
+    }
+    .badge b{color:var(--yellow)}
+
+    .hero-title{
+      margin:14px 0 10px;
+      font-size: 42px;
+      line-height: 1.05;
+      letter-spacing: -1px;
+      font-weight: 950;
+    }
+    .hero-title .b{color:var(--blue2)}
+    .hero-title .y{color:var(--yellow)}
+
+    .hero-text{
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+      max-width: 58ch;
+    }
+    .hero-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+
+    .hero-right{
+      background: var(--glass2);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .deal-card{
+      background: linear-gradient(180deg, rgba(59,130,246,0.10), var(--glass2));
+      border:1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .deal-card h3{
+      margin:0 0 6px;
+      font-size: 17px;
+    }
+    .deal-card p{
+      margin:0;
+      color: var(--muted);
+      line-height:1.5;
+      font-size:14px;
+    }
+
+    .big-off{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top:1px dashed rgba(255,255,255,0.14);
+      gap:12px;
+    }
+    body.light .big-off{border-top:1px dashed rgba(10,20,40,0.18)}
+    .big-off span{
+      font-weight:950;
+      font-size: 34px;
+      color: var(--yellow);
+    }
+
+    /* CONTROLS */
+    .controls{
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap:14px;
+      margin-top:14px;
+    }
+
+    .search{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      border:1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      background: var(--glass2);
+      box-shadow: var(--shadow);
+    }
+    .search input{
+      flex:1;
+      background:transparent;
+      border:none;
+      outline:none;
+      color:var(--text);
+      font-size:15px;
+      font-weight:800;
+    }
+    .search input::placeholder{color:rgba(185,198,228,0.75)}
+    body.light .search input::placeholder{color:rgba(65,83,114,0.65)}
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      border:1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      background: var(--glass2);
+      box-shadow: var(--shadow);
+    }
+    .chip{
+      padding:10px 12px;
+      border-radius: 999px;
+      border:1px solid var(--border);
+      background: var(--glass);
+      font-weight:900;
+      font-size:13px;
+      cursor:pointer;
+      transition:0.15s;
+      color:var(--muted);
+    }
+    .chip:hover{transform: translateY(-1px)}
+    .chip.active{
+      background: linear-gradient(135deg, var(--blue), var(--blue2));
+      color:#031028;
+      border:none;
+    }
+
+    .sortbar{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .select{
+      border:1px solid var(--border);
+      background: var(--glass2);
+      border-radius: 16px;
+      padding: 12px 14px;
+      color:var(--text);
+      font-weight:900;
+      outline:none;
+      width:100%;
+    }
+    body.light .select{color:#0B1220}
+
+    /* SECTION TITLE */
+    .section-title{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:10px;
+      margin: 24px 0 14px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size: 22px;
+      letter-spacing:-0.2px;
+    }
+    .section-title p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    /* PRODUCTS */
+    .products{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+      margin-top: 12px;
+    }
+    .product{
+      border:1px solid var(--border);
+      border-radius: 22px;
+      background: var(--glass2);
+      overflow:hidden;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.25);
+      transition:0.2s;
+    }
+    .product:hover{transform: translateY(-2px)}
+
+    .product-img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      display:block;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      cursor:pointer;
+    }
+    body.light .product-img{border-bottom:1px solid rgba(10,20,40,0.10)}
+
+    .product-top{
+      padding: 14px 16px 0;
+      position:relative;
+    }
+
+    .off{
+      position:absolute;
+      top:14px; right:14px;
+      background: var(--yellow);
+      color:#000;
+      font-weight:950;
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .product-top h3{
+      margin: 6px 0 6px;
+      font-size: 18px;
+    }
+    .product-top p{
+      margin:0;
+      color:var(--muted);
+      font-size: 13px;
+      line-height:1.5;
+    }
+
+    .meta{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:10px;
+      padding-bottom:12px;
+    }
+    .tag{
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: var(--glass);
+      font-weight:900;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    .product-bottom{
+      padding: 14px 16px 16px;
+      border-top:1px solid rgba(255,255,255,0.06);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    body.light .product-bottom{border-top:1px solid rgba(10,20,40,0.10)}
+
+    .price{
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+    }
+    .price b{font-size: 18px}
+    .price s{color: rgba(255,255,255,0.35); font-weight:800; font-size: 13px}
+    body.light .price s{color: rgba(10,20,40,0.35)}
+
+    .actions{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    /* Rating */
+    .stars{
+      display:flex;
+      gap:3px;
+      align-items:center;
+      margin-top:10px;
+      color:var(--yellow);
+      font-weight:900;
+      font-size:13px;
+    }
+    .stars small{color:var(--muted); font-weight:900; margin-left:6px}
+
+    /* Founder */
+    .founder{
+      display:grid;
+      grid-template-columns: 0.42fr 0.58fr;
+      gap:14px;
+      border:1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      background: var(--glass2);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .founder-left img{
+      width:100%;
+      height:240px;
+      object-fit:cover;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,0.10);
+    }
+    body.light .founder-left img{border:1px solid rgba(10,20,40,0.12)}
+    .founder-right h3{
+      margin:0 0 6px;
+      font-size:20px;
+      font-weight:950;
+    }
+    .founder-right p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.6;
+      font-size:14px;
+    }
+    .founder-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    /* FOOTER */
+    .footer{
+      margin-top: 24px;
+      padding: 22px 0 28px;
+      border-top:1px solid var(--border);
+      color:var(--muted);
+      font-size: 14px;
+    }
+
+    /* WhatsApp Floating */
+    .wa-float{
+      position:fixed;
+      right:16px;
+      bottom:16px;
+      z-index:99;
+    }
+    .wa-float a{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding: 14px 16px;
+      border-radius: 999px;
+      background: var(--green);
+      color:#000;
+      font-weight:950;
+      box-shadow: 0 14px 30px rgba(37,211,102,0.22);
+      border: 1px solid rgba(0,0,0,0.18);
+    }
+
+    /* Cart */
+    .cart-fab{
+      position:fixed;
+      left:16px;
+      bottom:16px;
+      z-index:99;
+    }
+    .cart-fab button{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding: 14px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--blue), var(--blue2));
+      color:#031028;
+      font-weight:950;
+      box-shadow: var(--shadow);
+      border:none;
+      cursor:pointer;
+    }
+    .badge-count{
+      background: rgba(3,16,40,0.14);
+      border:1px solid rgba(3,16,40,0.18);
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:950;
+    }
+
+    /* Modal */
+    .modal{
+      position:fixed;
+      inset:0;
+      background: rgba(0,0,0,0.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+      z-index:200;
+    }
+    .modal.show{display:flex}
+    .modal-card{
+      width:min(980px, 100%);
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    body.light .modal-card{background:#fff}
+    .modal-grid{
+      display:grid;
+      grid-template-columns: 0.52fr 0.48fr;
+    }
+    .modal-img{
+      width:100%;
+      height:420px;
+      object-fit:cover;
+      display:block;
+      background:#000;
+    }
+    .modal-body{
+      padding:16px;
+    }
+    .modal-top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .xbtn{
+      width:44px; height:44px;
+      border-radius:16px;
+      border:1px solid var(--border);
+      background: var(--glass);
+      cursor:pointer;
+      color:var(--text);
+      font-weight:950;
+    }
+    .modal-body h3{margin:0; font-size:22px; font-weight:950}
+    .modal-body p{margin:8px 0 0; color:var(--muted); line-height:1.6}
+    .modal-price{
+      display:flex;
+      gap:10px;
+      align-items:baseline;
+      margin-top:12px;
+      font-weight:950;
+    }
+    .modal-price b{font-size:22px}
+    .modal-price s{color:rgba(255,255,255,0.35)}
+    body.light .modal-price s{color:rgba(10,20,40,0.35)}
+    .modal-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    /* Cart Drawer */
+    .drawer{
+      position:fixed;
+      top:0; right:0;
+      width:min(420px, 92vw);
+      height:100vh;
+      background: var(--card);
+      border-left:1px solid var(--border);
+      box-shadow: var(--shadow);
+      transform: translateX(110%);
+      transition:0.25s;
+      z-index:220;
+      display:flex;
+      flex-direction:column;
+    }
+    body.light .drawer{background:#fff}
+    .drawer.show{transform: translateX(0)}
+    .drawer-head{
+      padding:14px;
+      border-bottom:1px solid var(--border);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .drawer-head h3{margin:0; font-size:18px; font-weight:950}
+    .drawer-body{
+      padding:14px;
+      overflow:auto;
+      flex:1;
+    }
+    .cart-item{
+      border:1px solid var(--border);
+      border-radius: 18px;
+      padding:12px;
+      background: var(--glass2);
+      display:flex;
+      gap:12px;
+      margin-bottom:10px;
+    }
+    .cart-item img{
+      width:74px;
+      height:74px;
+      border-radius:16px;
+      object-fit:cover;
+      border:1px solid rgba(255,255,255,0.10);
+    }
+    body.light .cart-item img{border:1px solid rgba(10,20,40,0.12)}
+    .cart-item b{font-weight:950}
+    .cart-item small{color:var(--muted); font-weight:900}
+    .qty{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      margin-top:8px;
+    }
+    .qty button{
+      width:38px; height:38px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: var(--glass);
+      color:var(--text);
+      font-weight:950;
+      cursor:pointer;
+    }
+    .qty span{min-width:26px; text-align:center; font-weight:950}
+    .drawer-foot{
+      padding:14px;
+      border-top:1px solid var(--border);
+      background: var(--glass2);
+    }
+    .total{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-weight:950;
+      margin-bottom:10px;
+    }
+    .coupon{
+      display:flex;
+      gap:10px;
+      margin-bottom:10px;
+    }
+    .coupon input{
+      flex:1;
+      padding:12px 14px;
+      border-radius:16px;
+      border:1px solid var(--border);
+      background: var(--glass);
+      color:var(--text);
+      font-weight:900;
+      outline:none;
+    }
+    .note{
+      color:var(--muted);
+      font-weight:800;
+      font-size:13px;
+      line-height:1.5;
+      margin-top:8px;
+    }
+
+    /* Offer timer */
+    .timer{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-top:10px;
+      padding:12px;
+      border-radius: 18px;
+      border:1px solid var(--border);
+      background: var(--glass);
+      font-weight:950;
+    }
+    .timer span{color:var(--yellow)}
+    .timer small{color:var(--muted); font-weight:900}
+
+    /* Scroll top */
+    .topbtn{
+      position:fixed;
+      right:16px;
+      bottom:84px;
+      z-index:99;
+      display:none;
+    }
+    .topbtn button{
+      width:50px; height:50px;
+      border-radius:18px;
+      border:1px solid var(--border);
+      background: var(--glass2);
+      color:var(--text);
+      font-weight:950;
+      cursor:pointer;
+      box-shadow: var(--shadow);
+    }
+    .topbtn.show{display:block}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns: 1fr}
+      .products{grid-template-columns: 1fr}
+      .hero-title{font-size: 34px}
+      .menu{display:none}
+      .banner{height:200px}
+      .founder{grid-template-columns: 1fr}
+      .founder-left img{height:260px}
+      .controls{grid-template-columns: 1fr}
+      .modal-grid{grid-template-columns: 1fr}
+      .modal-img{height:280px}
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <div class="nav">
+    <div class="container">
+      <div class="nav-inner">
+
+        <a class="brand" href="#home">
+          <img src="logo.png" alt="Daily Deals Logo" />
+          <span>Daily <span class="y">Deals</span></span>
+        </a>
+
+        <div class="menu">
+          <a href="#home">Home</a>
+          <a href="#products">Products</a>
+          <a href="#contact">Contact</a>
+          <a href="#founder">Founder</a>
+        </div>
+
+        <div class="nav-cta">
+          <button class="btn btn-icon" id="themeBtn" title="Toggle Theme">🌙</button>
+
+          <a class="btn btn-whatsapp" target="_blank"
+            href="https://wa.me/919408754753?text=Hello%20Daily%20Deals%20%F0%9F%91%8B%0A%0AI%20want%20to%20order%20a%20product.%0A%0AProduct%20Name%3A%20%0APrice%3A%20%0A%0APlease%20share%20details%20and%20COD%20available%3F">
+            <span class="dot"></span> Order on WhatsApp
+          </a>
+
+          <a class="btn btn-instagram" target="_blank"
+            href="https://www.instagram.com/sayam__rajput_001?igsh=MTk0czR0cmlrY2xpaw==">
+            📩 Order on Instagram
+          </a>
+
+          <a class="btn btn-yellow" href="#products">Shop Now</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container">
+
+      <div class="hero-grid">
+
+        <div class="hero-left">
+          <img class="banner" src="banner.jpg" alt="Daily Deals Banner" />
+
+          <div class="hero-content">
+            <div class="badge">🔥 <b>Daily Deals</b> • COD Available • Fast Delivery</div>
+
+            <h1 class="hero-title">
+              BEST <span class="y">DEALS</span> <span class="b">IN SURAT</span><br/>
+              SHOP VIA WhatsApp / Instagram
+            </h1>
+
+            <p class="hero-text">
+              Welcome to <b>Daily Deals</b>! Here you will get the best offers on
+              products with fast response. Order directly on WhatsApp or Instagram DM.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-whatsapp" target="_blank"
+                href="https://wa.me/919408754753?text=Hello%20Daily%20Deals%20%F0%9F%91%8B%0A%0AI%20want%20to%20order%20a%20product.%0A%0AProduct%20Name%3A%20%0APrice%3A%20%0A%0APlease%20share%20details%20and%20COD%20available%3F">
+                <span class="dot"></span> Order on WhatsApp
+              </a>
+
+              <a class="btn btn-instagram" target="_blank"
+                href="https://www.instagram.com/sayam__rajput_001?igsh=MTk0czR0cmlrY2xpaw==">
+                📩 Order on Instagram
+              </a>
+
+              <a class="btn btn-blue" href="#products">View Products</a>
+            </div>
+
+            <div class="timer">
+              <div>
+                ⏳ Offer ends in: <span id="countdown">--:--:--</span><br/>
+                <small>Limited stock • Order fast</small>
+              </div>
+              <a class="btn btn-yellow" href="#products">Grab Deal</a>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="hero-right">
+
+          <div class="deal-card">
+            <h3>✅ 100% Authentic Products</h3>
+            <p>We provide genuine products with best price + quick support.</p>
+          </div>
+
+          <div class="deal-card">
+            <h3>🚚 Fast Delivery + COD</h3>
+            <p>COD available for many products. Ask on WhatsApp / Instagram.</p>
+          </div>
+
+          <div class="deal-card">
+            <h3>🎁 Today Special Offer</h3>
+            <p>Limited time deals available. Order fast before stock ends.</p>
+            <div class="big-off">
+              <div>
+                <small style="color:var(--muted); font-weight:800;">Up to</small><br/>
+                <span>65%</span>
+              </div>
+              <a class="btn btn-yellow" href="#products">Shop Now</a>
+            </div>
+          </div>
+
+          <div class="deal-card">
+            <h3>🛒 Cart + Coupon Available</h3>
+            <p>Add products in cart and order all at once on WhatsApp.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Products -->
+      <div class="section-title" style="margin-top:26px">
+        <h2 id="products">🔥 Trending Products</h2>
+        <p>Search, filter, add to cart & order</p>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <div class="search">
+          🔍
+          <input id="searchInput" type="text" placeholder="Search products (bag, mug, speaker...)" />
+          <button class="btn btn-yellow" id="clearSearch">Clear</button>
+        </div>
+
+        <div class="chips" id="chips">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="under300">Under ₹300</button>
+          <button class="chip" data-filter="bags">Bags</button>
+          <button class="chip" data-filter="home">Home</button>
+          <button class="chip" data-filter="sports">Sports</button>
+        </div>
+      </div>
+
+      <div class="sortbar">
+        <div style="flex:1">
+          <select id="sortSelect" class="select">
+            <option value="featured">Sort: Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="az">Name: A to Z</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center">
+          <span style="color:var(--muted); font-weight:900" id="resultCount">0 products</span>
+        </div>
+      </div>
+
+      <div class="products" id="productsGrid"></div>
+
+      <!-- Contact -->
+      <div class="section-title" style="margin-top:26px">
+        <h2 id="contact">Contact</h2>
+        <p>Fast reply on WhatsApp & Instagram</p>
+      </div>
+
+      <div class="deal-card" style="margin-bottom:12px">
+        <h3>📞 Contact Number</h3>
+        <p>
+          <b style="color:var(--yellow)">9408754753</b><br>
+          For order & details: WhatsApp / Instagram
+        </p>
+      </div>
+
+      <div class="deal-card" style="margin-bottom:12px">
+        <h3>💬 Order on WhatsApp</h3>
+        <p>Click here to order directly on WhatsApp with auto message.</p>
+        <br/>
+        <a class="btn btn-whatsapp" target="_blank"
+          href="https://wa.me/919408754753?text=Hello%20Daily%20Deals%20%F0%9F%91%8B%0A%0AI%20want%20to%20order%20a%20product.%0A%0AProduct%20Name%3A%20%0APrice%3A%20%0A%0APlease%20share%20details%20and%20COD%20available%3F">
+          <span class="dot"></span> <strong>Order on WhatsApp</strong>
+        </a>
+      </div>
+
+      <div class="deal-card">
+        <h3>📩 Order on Instagram</h3>
+        <p>Click here to order on Instagram Direct Message.</p>
+        <br/>
+        <a class="btn btn-instagram" target="_blank"
+          href="https://www.instagram.com/sayam__rajput_001?igsh=MTk0czR0cmlrY2xpaw==">
+          📩 <strong>Order on Instagram</strong>
+        </a>
+      </div>
+
+      <!-- Founder -->
+      <div class="section-title" style="margin-top:26px">
+        <h2 id="founder">Founder</h2>
+        <p>Daily Deals Owner</p>
+      </div>
+
+      <div class="founder">
+        <div class="founder-left">
+          <img src="founder.jpg" alt="Founder" />
+        </div>
+
+        <div class="founder-right">
+          <h3>Sayam Rajput</h3>
+          <p>
+            Hi! I am the founder of <b>Daily Deals</b>.  
+            For any order, help, product details, or COD confirmation,
+            you can contact me directly.
+          </p>
+
+          <div class="founder-actions">
+            <a class="btn btn-whatsapp" target="_blank"
+              href="https://wa.me/919408754753?text=Hello%20Daily%20Deals%20Owner%20%F0%9F%91%8B%0AI%20want%20to%20talk%20about%20a%20product%20order.">
+              <span class="dot"></span> Chat on WhatsApp
+            </a>
+
+            <a class="btn btn-instagram" target="_blank"
+              href="https://www.instagram.com/sayam__rajput_001?igsh=MTk0czR0cmlrY2xpaw==">
+              📩 Chat on Instagram
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer">
+        <div class="container">
+          © <span id="year"></span> <strong>Daily Deals</strong> • All rights reserved.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp -->
+  <div class="wa-float">
+    <a id="waFloatLink"
+      href="https://wa.me/919408754753?text=Hello%20Daily%20Deals%20%F0%9F%91%8B%0AI%20want%20to%20order%20a%20product."
+      target="_blank">
+      💬 WhatsApp Order
+    </a>
+  </div>
+
+  <!-- Cart Floating -->
+  <div class="cart-fab">
+    <button id="cartBtn">
+      🛒 Cart <span class="badge-count" id="cartCount">0</span>
+    </button>
+  </div>
+
+  <!-- Scroll Top -->
+  <div class="topbtn" id="topBtn">
+    <button title="Go to top">⬆️</button>
+  </div>
+
+  <!-- Product Modal -->
+  <div class="modal" id="productModal">
+    <div class="modal-card">
+      <div class="modal-grid">
+        <img class="modal-img" id="modalImg" src="" alt="Product" />
+        <div class="modal-body">
+          <div class="modal-top">
+            <div>
+              <h3 id="modalTitle">Product</h3>
+              <p id="modalDesc">Description</p>
+              <div class="stars" id="modalStars"></div>
+              <div class="modal-price" id="modalPrice"></div>
+            </div>
+            <button class="xbtn" id="closeModal">✕</button>
+          </div>
+
+          <div class="modal-actions">
+            <button class="btn btn-blue" id="modalAddCart">🛒 Add to Cart</button>
+            <a class="btn btn-yellow" id="modalOrderWA" target="_blank">Order on WhatsApp</a>
+            <a class="btn btn-instagram" id="modalOrderIG" target="_blank">Order on Instagram</a>
+          </div>
+
+          <div class="note">
+            Tip: Add multiple products in cart and order all at once.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="drawer" id="drawer">
+    <div class="drawer-head">
+      <h3>🛒 Your Cart</h3>
+      <button class="xbtn" id="closeDrawer">✕</button>
+    </div>
+
+    <div class="drawer-body" id="cartItems"></div>
+
+    <div class="drawer-foot">
+      <div class="coupon">
+        <input id="couponInput" placeholder="Coupon code (try SAYAM10)" />
+        <button class="btn btn-yellow" id="applyCoupon">Apply</button>
+      </div>
+
+      <div class="total">
+        <span>Total</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap">
+        <button class="btn" id="clearCart">Clear Cart</button>
+        <a class="btn btn-whatsapp" target="_blank" id="orderCartWA">
+          <span class="dot"></span> Order Cart on WhatsApp
+        </a>
+      </div>
+
+      <div class="note" id="couponNote">
+        Coupon: <b>SAYAM10</b> = 10% OFF (only for demo).
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- SETTINGS ----------
+    const WHATSAPP_NUMBER = "919408754753";
+    const INSTAGRAM_LINK = "https://www.instagram.com/sayam__rajput_001?igsh=MTk0czR0cmlrY2xpaw==";
+    const COUPON_CODE = "SAYAM10";
+    const COUPON_DISCOUNT = 0.10; // 10%
+
+    // ---------- PRODUCTS ----------
+    const products = [
+      {
+        id:"speaker",
+        name:"JBL Speaker",
+        price:299,
+        oldPrice:599,
+        img:"speaker.jpg",
+        desc:"New Arrival • Strong Bass • Best Sound",
+        tags:["Electronics","Under 300"],
+        category:"home",
+        rating:4.6,
+        badge:"HOT"
+      },
+      {
+        id:"mug",
+        name:"Photo Printed Mug",
+        price:249,
+        oldPrice:499,
+        img:"mug.jpg",
+        desc:"Premium Look • Your Photo Print • Best Gift",
+        tags:["Home","Gift"],
+        category:"home",
+        rating:4.7,
+        badge:"NEW"
+      },
+      {
+        id:"bat",
+        name:"Cricket Bat",
+        price:299,
+        oldPrice:699,
+        img:"bat.jpg",
+        desc:"Strong Quality • Best for Practice • Stylish",
+        tags:["Sports","Trending"],
+        category:"sports",
+        rating:4.5,
+        badge:"SALE"
+      },
+      {
+        id:"bag1",
+        name:"School Bag (Black)",
+        price:349,
+        oldPrice:699,
+        img:"bag1.jpg",
+        desc:"Premium Bag • Strong Zip • Daily Use",
+        tags:["Bag","Best Seller"],
+        category:"bags",
+        rating:4.4,
+        badge:"50% OFF"
+      },
+      {
+        id:"bag2",
+        name:"School Bag (Blue)",
+        price:299,
+        oldPrice:799,
+        img:"bag2.jpg",
+        desc:"New Arrival • Strong Quality • Best Price",
+        tags:["Bag","Under 300"],
+        category:"bags",
+        rating:4.6,
+        badge:"65% OFF"
+      }
+    ];
+
+    // ---------- HELPERS ----------
+    const qs = (s)=>document.querySelector(s);
+    const qsa = (s)=>document.querySelectorAll(s);
+
+    function waLink(text){
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+
+    function ratingStars(r){
+      const full = Math.floor(r);
+      const half = (r - full) >= 0.5;
+      let out = "";
+      for(let i=0;i<5;i++){
+        if(i < full) out += "⭐";
+        else if(i === full && half) out += "✨";
+        else out += "☆";
+      }
+      return out;
+    }
+
+    // ---------- RENDER PRODUCTS ----------
+    const grid = qs("#productsGrid");
+    const resultCount = qs("#resultCount");
+
+    let currentFilter = "all";
+    let currentSort = "featured";
+    let searchText = "";
+
+    function getFiltered(){
+      let list = [...products];
+
+      // search
+      if(searchText.trim() !== ""){
+        const s = searchText.toLowerCase();
+        list = list.filter(p =>
+          p.name.toLowerCase().includes(s) ||
+          p.desc.toLowerCase().includes(s) ||
+          p.tags.join(" ").toLowerCase().includes(s)
+        );
+      }
+
+      // filter chips
+      if(currentFilter === "under300"){
+        list = list.filter(p => p.price < 300);
+      }
+      if(currentFilter === "bags"){
+        list = list.filter(p => p.category === "bags");
+      }
+      if(currentFilter === "home"){
+        list = list.filter(p => p.category === "home");
+      }
+      if(currentFilter === "sports"){
+        list = list.filter(p => p.category === "sports");
+      }
+
+      // sort
+      if(currentSort === "low"){
+        list.sort((a,b)=>a.price-b.price);
+      } else if(currentSort === "high"){
+        list.sort((a,b)=>b.price-a.price);
+      } else if(currentSort === "az"){
+        list.sort((a,b)=>a.name.localeCompare(b.name));
+      }
+
+      return list;
+    }
+
+    function render(){
+      const list = getFiltered();
+      resultCount.innerText = `${list.length} products`;
+
+      grid.innerHTML = list.map(p => `
+        <div class="product" data-id="${p.id}">
+          <img class="product-img" src="${p.img}" alt="${p.name}" data-open="${p.id}" />
+          <div class="product-top">
+            <div class="off">${p.badge}</div>
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+
+            <div class="stars">
+              ${ratingStars(p.rating)} <small>${p.rating.toFixed(1)}</small>
+            </div>
+
+            <div class="meta">
+              ${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}
+            </div>
+          </div>
+
+          <div class="product-bottom">
+            <div class="price">
+              <b>₹${p.price}</b>
+              <s>₹${p.oldPrice}</s>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-blue" data-add="${p.id}">🛒</button>
+              <button class="btn btn-yellow" data-open="${p.id}">View</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      // attach events
+      qsa("[data-open]").forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          const id = btn.getAttribute("data-open");
+          openModal(id);
+        });
+      });
+
+      qsa("[data-add]").forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          const id = btn.getAttribute("data-add");
+          addToCart(id);
+        });
+      });
+    }
+
+    // ---------- MODAL ----------
+    const modal = qs("#productModal");
+    const modalImg = qs("#modalImg");
+    const modalTitle = qs("#modalTitle");
+    const modalDesc = qs("#modalDesc");
+    const modalStars = qs("#modalStars");
+    const modalPrice = qs("#modalPrice");
+    const modalAddCart = qs("#modalAddCart");
+    const modalOrderWA = qs("#modalOrderWA");
+    const modalOrderIG = qs("#modalOrderIG");
+    const closeModal = qs("#closeModal");
+
+    let currentModalProduct = null;
+
+    function openModal(id){
+      const p = products.find(x=>x.id===id);
+      if(!p) return;
+
+      currentModalProduct = p;
+
+      modalImg.src = p.img;
+      modalTitle.innerText = p.name;
+      modalDesc.innerText = p.desc;
+      modalStars.innerHTML = `${ratingStars(p.rating)} <small style="color:var(--muted); font-weight:900; margin-left:6px">${p.rating.toFixed(1)}</small>`;
+      modalPrice.innerHTML = `<b>₹${p.price}</b> <s>₹${p.oldPrice}</s>`;
+
+      const msg = `Hello Daily Deals 👋\nI want to order: ${p.name}\nPrice: ₹${p.price}\nPlease confirm COD and delivery.`;
+      modalOrderWA.href = waLink(msg);
+      modalOrderIG.href = INSTAGRAM_LINK;
+
+      modalAddCart.onclick = ()=> addToCart(p.id);
+
+      modal.classList.add("show");
+    }
+
+    function closeModalFn(){
+      modal.classList.remove("show");
+    }
+
+    closeModal.addEventListener("click", closeModalFn);
+    modal.addEventListener("click", (e)=>{
+      if(e.target === modal) closeModalFn();
+    });
+
+    // ---------- CART ----------
+    const drawer = qs("#drawer");
+    const cartBtn = qs("#cartBtn");
+    const closeDrawer = qs("#closeDrawer");
+    const cartItems = qs("#cartItems");
+    const cartCount = qs("#cartCount");
+    const cartTotal = qs("#cartTotal");
+    const clearCartBtn = qs("#clearCart");
+    const orderCartWA = qs("#orderCartWA");
+    const couponInput = qs("#couponInput");
+    const applyCouponBtn = qs("#applyCoupon");
+    const couponNote = qs("#couponNote");
+    const waFloatLink = qs("#waFloatLink");
+
+    let cart = JSON.parse(localStorage.getItem("dailyDealsCart") || "[]");
+    let appliedCoupon = localStorage.getItem("dailyDealsCoupon") || "";
+
+    function saveCart(){
+      localStorage.setItem("dailyDealsCart", JSON.stringify(cart));
+      localStorage.setItem("dailyDealsCoupon", appliedCoupon);
+    }
+
+    function addToCart(id){
+      const p = products.find(x=>x.id===id);
+      if(!p) return;
+
+      const item = cart.find(x=>x.id===id);
+      if(item) item.qty += 1;
+      else cart.push({id:p.id, qty:1});
+
+      saveCart();
+      updateCartUI();
+      drawer.classList.add("show");
+    }
+
+    function removeFromCart(id){
+      cart = cart.filter(x=>x.id!==id);
+      saveCart();
+      updateCartUI();
+    }
+
+    function changeQty(id, delta){
+      const item = cart.find(x=>x.id===id);
+      if(!item) return;
+      item.qty += delta;
+      if(item.qty <= 0) removeFromCart(id);
+      saveCart();
+      updateCartUI();
+    }
+
+    function getCartTotal(){
+      let total = 0;
+      cart.forEach(i=>{
+        const p = products.find(x=>x.id===i.id);
+        if(p) total += p.price * i.qty;
+      });
+
+      if(appliedCoupon === COUPON_CODE){
+        total = Math.round(total * (1 - COUPON_DISCOUNT));
+      }
+
+      return total;
+    }
+
+    function updateCartUI(){
+      const count = cart.reduce((a,b)=>a+b.qty, 0);
+      cartCount.innerText = count;
+
+      if(cart.length === 0){
+        cartItems.innerHTML = `<div style="color:var(--muted); font-weight:900">Cart is empty. Add products to order.</div>`;
+      }else{
+        cartItems.innerHTML = cart.map(i=>{
+          const p = products.find(x=>x.id===i.id);
+          if(!p) return "";
+          return `
+            <div class="cart-item">
+              <img src="${p.img}" alt="${p.name}" />
+              <div style="flex:1">
+                <b>${p.name}</b><br/>
+                <small>₹${p.price} each</small>
+
+                <div class="qty">
+                  <button onclick="changeQty('${p.id}', -1)">-</button>
+                  <span>${i.qty}</span>
+                  <button onclick="changeQty('${p.id}', 1)">+</button>
+                  <button onclick="removeFromCart('${p.id}')">🗑️</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const total = getCartTotal();
+      cartTotal.innerText = `₹${total}`;
+
+      // WhatsApp order message
+      let msg = "Hello Daily Deals 👋\nI want to order these products:\n\n";
+      cart.forEach(i=>{
+        const p = products.find(x=>x.id===i.id);
+        if(p){
+          msg += `• ${p.name} x${i.qty} = ₹${p.price * i.qty}\n`;
+        }
+      });
+
+      msg += `\nTotal: ₹${total}\n`;
+      if(appliedCoupon === COUPON_CODE){
+        msg += `Coupon Applied: ${COUPON_CODE} (10% OFF)\n`;
+      }
+      msg += "\nPlease confirm COD and delivery.";
+
+      orderCartWA.href = waLink(msg);
+
+      // floating WA also updates
+      waFloatLink.href = waLink(msg);
+    }
+
+    // expose for inline buttons
+    window.changeQty = changeQty;
+    window.removeFromCart = removeFromCart;
+
+    cartBtn.addEventListener("click", ()=>drawer.classList.add("show"));
+    closeDrawer.addEventListener("click", ()=>drawer.classList.remove("show"));
+
+    clearCartBtn.addEventListener("click", ()=>{
+      cart = [];
+      appliedCoupon = "";
+      couponInput.value = "";
+      saveCart();
+      updateCartUI();
+    });
+
+    applyCouponBtn.addEventListener("click", ()=>{
+      const val = (couponInput.value || "").trim().toUpperCase();
+      if(val === COUPON_CODE){
+        appliedCoupon = COUPON_CODE;
+        couponNote.innerHTML = `✅ Coupon Applied: <b>${COUPON_CODE}</b> (10% OFF)`;
+      }else{
+        appliedCoupon = "";
+        couponNote.innerHTML = `❌ Invalid coupon. Try <b>${COUPON_CODE}</b>`;
+      }
+      saveCart();
+      updateCartUI();
+    });
+
+    // ---------- SEARCH + FILTER + SORT ----------
+    const searchInput = qs("#searchInput");
+    const clearSearch = qs("#clearSearch");
+    const sortSelect = qs("#sortSelect");
+
+    searchInput.addEventListener("input", ()=>{
+      searchText = searchInput.value;
+      render();
+    });
+
+    clearSearch.addEventListener("click", ()=>{
+      searchText = "";
+      searchInput.value = "";
+      render();
+    });
+
+    sortSelect.addEventListener("change", ()=>{
+      currentSort = sortSelect.value;
+      render();
+    });
+
+    qsa(".chip").forEach(ch=>{
+      ch.addEventListener("click", ()=>{
+        qsa(".chip").forEach(x=>x.classList.remove("active"));
+        ch.classList.add("active");
+        currentFilter = ch.getAttribute("data-filter");
+        render();
+      });
+    });
+
+    // ---------- THEME ----------
+    const themeBtn = qs("#themeBtn");
+    const savedTheme = localStorage.getItem("dailyDealsTheme") || "dark";
+
+    function setTheme(mode){
+      if(mode === "light"){
+        document.body.classList.add("light");
+        themeBtn.innerText = "☀️";
+      }else{
+        document.body.classList.remove("light");
+        themeBtn.innerText = "🌙";
+      }
+      localStorage.setItem("dailyDealsTheme", mode);
+    }
+
+    themeBtn.addEventListener("click", ()=>{
+      const isLight = document.body.classList.contains("light");
+      setTheme(isLight ? "dark" : "light");
+    });
+
+    // ---------- COUNTDOWN ----------
+    // Offer ends after 8 hours from first visit (saved)
+    let endTime = localStorage.getItem("dailyDealsOfferEnd");
+    if(!endTime){
+      endTime = Date.now() + (8 * 60 * 60 * 1000);
+      localStorage.setItem("dailyDealsOfferEnd", endTime);
+    }else{
+      endTime = parseInt(endTime, 10);
+    }
+
+    function tick(){
+      const now = Date.now();
+      let diff = endTime - now;
+      if(diff <= 0){
+        endTime = Date.now() + (8 * 60 * 60 * 1000);
+        localStorage.setItem("dailyDealsOfferEnd", endTime);
+        diff = endTime - now;
+      }
+
+      const h = Math.floor(diff / (1000*60*60));
+      const m = Math.floor((diff % (1000*60*60)) / (1000*60));
+      const s = Math.floor((diff % (1000*60)) / 1000);
+
+      qs("#countdown").innerText =
+        String(h).padStart(2,"0") + ":" +
+        String(m).padStart(2,"0") + ":" +
+        String(s).padStart(2,"0");
+    }
+    setInterval(tick, 1000);
+    tick();
+
+    // ---------- SCROLL TOP ----------
+    const topBtn = qs("#topBtn");
+    window.addEventListener("scroll", ()=>{
+      if(window.scrollY > 600) topBtn.classList.add("show");
+      else topBtn.classList.remove("show");
+    });
+    topBtn.addEventListener("click", ()=>window.scrollTo({top:0, behavior:"smooth"}));
+
+    // ---------- INIT ----------
+    document.getElementById("year").innerText = new Date().getFullYear();
+    setTheme(savedTheme);
+
+    // coupon restore
+    if(appliedCoupon) couponInput.value = appliedCoupon;
+
+    render();
+    updateCartUI();
+  </script>
+
+</body>
+</html>
